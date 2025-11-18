@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
 const API_BASE = "http://localhost:3000/v2/file-management";
-const AUTH_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb20iOiJiNTdlM2JhMS1lMmM3LTRiZTktOTQ2Yi0yYmU2MzEyZTRhMjQiLCJzZXMiOiJkYWNjOTNlOC0wMmRhLTQ3NTMtYWNhNy1lYWY2N2I3YTA1NmQiLCJpYXQiOjE3NjI4NjUyMDgsImV4cCI6MTc2MzIyNTIwOCwic3ViIjoiZDI3MzI0OTAtNDhlYy00NDBjLTgxZjYtMmUxYzdmNWQxMjE1In0.LUsfAygGQ1Xoh69vFq_KU-8zUt1JjzKXQEyEjEHnz5Q";
+const AUTH_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb20iOiJiNTdlM2JhMS1lMmM3LTRiZTktOTQ2Yi0yYmU2MzEyZTRhMjQiLCJzZXMiOiJhMzBlMzE1Yi0yZjI1LTRhMGYtOWQwOS04ZGQ1YjIzN2ZhMjEiLCJpYXQiOjE3NjMzNzE1OTQsImV4cCI6MTc2MzczMTU5NCwic3ViIjoiZDI3MzI0OTAtNDhlYy00NDBjLTgxZjYtMmUxYzdmNWQxMjE1In0.jbiSi_cdAlm6tTJ4ZJIKpATML_CLwbwoBB7i_jjv-IE";
 const CHUNK_SIZE = 10 * 1024 * 1024; // 10 MB
 
 export default function App() {
@@ -206,7 +206,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <h1 className="text-3xl font-bold text-blue-600 mb-8 text-center">
-        File Management Prototype
+        File Management
       </h1>
 
       {/* Drag-and-drop zone */}
@@ -306,7 +306,7 @@ export default function App() {
                 {/* File Preview */}
                 {f.contentType?.startsWith("image/") ? (
                   <img
-                    src={`${API_BASE}/files/${encodeURIComponent(f.id)}/download`}
+                    src={f.url}
                     alt={f.fileName}
                     className="h-32 w-full object-cover"
                   />
@@ -323,7 +323,7 @@ export default function App() {
                     {(f.size / 1024).toFixed(1)} KB • {f.contentType}
                   </p>
                   <p className="text-gray-400 text-xs">
-                    Uploaded by <span className="font-medium text-gray-600">{f.uploadedBy || "N/A"}</span>
+                    Uploaded by <span className="font-medium text-gray-600">{f.employee.firstName} {f.employee.lastName}</span>
                   </p>
                   <p className="text-gray-400 text-xs">
                     {new Date(f.uploadedAt).toLocaleString()}
